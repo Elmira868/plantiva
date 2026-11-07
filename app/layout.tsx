@@ -1,16 +1,41 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import localFont from "next/font/local";
+import { Geist } from "next/font/google";
+import { cn } from "@/lib/utils";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+
+const inter = localFont({
+  src: [
+    { path: "./fonts/inter/Inter_28pt-Medium.ttf"},
+    { path: "./fonts/inter/Inter_28pt-Regular.ttf"},
+    { path: "./fonts/inter/Inter_28pt-SemiBold.ttf"},
+    { path: "./fonts/inter/Inter_28pt-SemiBoldItalic.ttf"},
+  ],
+  variable: "--font-inter",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const lora = localFont({
+  src: [
+    { path: "./fonts/lora/Lora-Bold.ttf"},
+    { path: "./fonts/lora/Lora-Medium.ttf" },
+    { path: "./fonts/lora/Lora-SemiBold.ttf" },
+    { path: "./fonts/lora/Lora-Regular.ttf"},
+  ],
+  variable: "--font-lora",
 });
+
+const montserrat = localFont({
+  src: [
+    { path: "./fonts/montserrat/Montserrat-Regular.ttf" },
+    { path: "./fonts/montserrat/Montserrat-Medium.ttf" },
+    { path: "./fonts/montserrat/Montserrat-SemiBold.ttf" },
+    { path: "./fonts/montserrat/Montserrat-Bold.ttf" },
+  ],
+  variable: "--font-montserrat",
+});
+
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -21,9 +46,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={cn("h-full antialiased", "font-sans", geist.variable)}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className={`min-h-full flex flex-col ${inter.variable} ${lora.variable} ${montserrat.variable}`}>{children}</body>
     </html>
   );
 }
