@@ -56,7 +56,7 @@ const UserAccount = () => {
         </DropdownMenuItem>
 
         <DropdownMenuItem
-          render={<Link href="/signup" />}
+          render={<Link href="/sign-up" />}
           className="gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 focus:bg-green-50 focus:text-primary"
         >
           <UserPlus size={18} className="text-primary font-inter" />
