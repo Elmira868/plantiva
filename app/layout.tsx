@@ -3,6 +3,7 @@ import "./globals.css";
 import localFont from "next/font/local";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
+import Topbar from "@/components/topbar/Topbar";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -51,7 +52,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={cn("h-full antialiased", "font-sans", geist.variable)}
     >
-      <body className={`min-h-full flex flex-col ${inter.variable} ${lora.variable} ${montserrat.variable}`}>{children}</body>
+      <body className={`min-h-full flex flex-col ${inter.variable} ${lora.variable} ${montserrat.variable}`}>
+<Topbar/>
+        {children}
+        </body>
     </html>
   );
 }
