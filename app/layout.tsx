@@ -4,6 +4,8 @@ import localFont from "next/font/local";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import Topbar from "@/components/topbar/Topbar";
+import { ConvexClientProvider } from "./ConvexClientProvider";
+import { Toaster } from "@/components/ui/toast";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -55,8 +57,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body
         className={`min-h-full flex flex-col ${inter.variable} ${lora.variable} ${montserrat.variable}`}
       >
-        <Topbar />
-        {children}
+        <ConvexClientProvider>
+          <Topbar />
+          {children}
+          <Toaster/>
+        </ConvexClientProvider>
       </body>
     </html>
   );

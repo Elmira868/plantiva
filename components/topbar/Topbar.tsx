@@ -1,3 +1,5 @@
+
+
 import Image from "next/image";
 import { Menu, Search} from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -18,6 +20,7 @@ import UserAccount from "./components/UserAccount";
 import { menuItems } from "@/constants/navigation";
 
 const Topbar = () => {
+
   return (
     <header className="w-full border-b border-gray-100 bg-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:flex-nowrap lg:px-8">
