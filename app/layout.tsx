@@ -6,37 +6,85 @@ import { cn } from "@/lib/utils";
 import Topbar from "@/components/topbar/Topbar";
 import { ConvexClientProvider } from "./ConvexClientProvider";
 import { Toaster } from "@/components/ui/toast";
-
+import Menu from '@/components/menu/Menu'
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const inter = localFont({
   src: [
-    { path: "./fonts/inter/Inter_28pt-Medium.ttf" },
-    { path: "./fonts/inter/Inter_28pt-Regular.ttf" },
-    { path: "./fonts/inter/Inter_28pt-SemiBold.ttf" },
-    { path: "./fonts/inter/Inter_28pt-SemiBoldItalic.ttf" },
+    {
+      path: "./fonts/Inter/Inter_28pt-Medium.ttf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Inter/Inter_28pt-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Inter/Inter_28pt-SemiBold.ttf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Inter/Inter_28pt-SemiBoldItalic.ttf",
+      weight: "600",
+      style: "italic",
+    },
   ],
-  variable: "--font-inter",
+  variable: "--font-inter-src",
 });
 
 const lora = localFont({
   src: [
-    { path: "./fonts/lora/Lora-Bold.ttf" },
-    { path: "./fonts/lora/Lora-Medium.ttf" },
-    { path: "./fonts/lora/Lora-SemiBold.ttf" },
-    { path: "./fonts/lora/Lora-Regular.ttf" },
+    {
+      path: "./fonts/Lora/Lora-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Lora/Lora-Medium.ttf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Lora/Lora-SemiBold.ttf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Lora/Lora-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
   ],
-  variable: "--font-lora",
+  variable: "--font-lora-src",
 });
 
 const montserrat = localFont({
   src: [
-    { path: "./fonts/montserrat/Montserrat-Regular.ttf" },
-    { path: "./fonts/montserrat/Montserrat-Medium.ttf" },
-    { path: "./fonts/montserrat/Montserrat-SemiBold.ttf" },
-    { path: "./fonts/montserrat/Montserrat-Bold.ttf" },
+    {
+      path: "./fonts/Montserrat/Montserrat-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Montserrat/Montserrat-Medium.ttf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Montserrat/Montserrat-SemiBold.ttf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Montserrat/Montserrat-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
   ],
-  variable: "--font-montserrat",
+  variable: "--font-montserrat-src",
 });
 
 export const metadata: Metadata = {
@@ -59,6 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       >
         <ConvexClientProvider>
           <Topbar />
+          <Menu/>
           {children}
           <Toaster/>
         </ConvexClientProvider>

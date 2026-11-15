@@ -1,7 +1,7 @@
 
 
 import Image from "next/image";
-import { Menu, Search} from "lucide-react";
+import { ChevronDown, Menu, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import MainButton from "../shared/Button";
 
@@ -35,7 +35,7 @@ const Topbar = () => {
               }
             />
 
-            <SheetContent side="left" className="w-72">
+            <SheetContent side="left" className="w-72 overflow-y-auto">
               <SheetHeader>
                 <SheetTitle className="text-left text-xl font-semibold">
                   Menu
@@ -46,12 +46,37 @@ const Topbar = () => {
                 <ul className="flex flex-col gap-2">
                   {menuItems.map((item) => (
                     <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        className="block rounded-lg px-4 py-3 text-sm font-medium text-gray-600 transition hover:bg-gray-100 hover:text-black"
-                      >
-                        {item.title}
-                      </Link>
+                      {item.submenu ? (
+                        <details className="group rounded-lg">
+                          <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg px-4 py-3 text-sm font-medium text-gray-600 transition hover:bg-gray-100 hover:text-black">
+                            {item.title}
+                            <ChevronDown
+                              size={16}
+                              aria-hidden="true"
+                              className="transition-transform duration-200 group-open:rotate-180"
+                            />
+                          </summary>
+                          <ul className="ms-4 mt-1 flex flex-col gap-1 border-s-2 border-green-100 ps-3">
+                            {item.submenu.map((subItem) => (
+                              <li key={subItem.href}>
+                                <Link
+                                  href={subItem.href}
+                                  className="block rounded-lg px-3 py-2.5 text-sm text-gray-600 transition hover:bg-green-50 hover:text-green-800"
+                                >
+                                  {subItem.title}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          className="block rounded-lg px-4 py-3 text-sm font-medium text-gray-600 transition hover:bg-gray-100 hover:text-black"
+                        >
+                          {item.title}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

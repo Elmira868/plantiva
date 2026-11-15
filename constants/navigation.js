@@ -1,7 +1,49 @@
+
 export const menuItems = [
-    { title: "Home", href: "/" },
-    { title: "Shop", href: "/shop" },
-    { title: "Blog", href: "/blog" },
-    { title: "About Us", href: "/about-us" },
-    { title: "Contact Us", href: "/contact-us" },
-  ];
+  {
+    "title": "Home",
+    "href": "/"
+  },
+  {
+    "title": "Plants",
+    "href": "/plants",
+    "submenu": [
+      {
+        "title": "Indoor Plants",
+        "href": "/plants/indoor"
+      },
+      {
+        "title": "Outdoor Plants",
+        "href": "/plants/outdoor"
+      },
+      {
+        "title": "Succulents",
+        "href": "/plants/succulents"
+      },
+      {
+        "title": "Flowering Plants",
+        "href": "/plants/flowering"
+      },
+      {
+        "title": "Tropical Plants",
+        "href": "/plants/tropical"
+      }
+    ]
+  },
+  {
+    "title": "Pots & Planters",
+    "href": "/pots"
+  },
+  {
+    "title": "Plant Care",
+    "href": "/plant-care"
+  },
+  {
+    "title": "About Us",
+    "href": "/about"
+  },
+  {
+    "title": "Contact",
+    "href": "/contact"
+  }
+]
