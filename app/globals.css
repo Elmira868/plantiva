@@ -147,3 +147,23 @@
   }
  
 }
+
+/* Slider */
+.mySwiper .swiper-pagination {
+  bottom: 20px;
+}
+
+.mySwiper .swiper-pagination-bullet {
+  width: 24px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: #86b98a;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.mySwiper .swiper-pagination-bullet-active {
+  width: 40px;
+  background-color: #2e7d32;
+  opacity: 1;
+}

@@ -1,10 +1,11 @@
+import HeroSlider from "@/components/shared/HeroSlider";
 
 
 const HomePage = () => {
 
   return ( <div>
   
-<h1>hi main page</h1>
+<HeroSlider/>
 
   </div> );
 }
