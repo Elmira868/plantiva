@@ -1,4 +1,5 @@
 import HeroSlider from "@/components/shared/HeroSlider";
+import LatestProducts from "@/components/latest-products/LatestProducts";
 import { featuresItem } from "@/constants/features";
 import Image from "next/image";
 
@@ -28,42 +29,42 @@ const HomePage = () => {
           </div>
         ))}
       </section>
-     {/* New Collections */}
-<section className="flex flex-col lg:flex-row justify-evenly items-center gap-10 lg:gap-16 bg-white px-4 sm:px-8 lg:px-12 py-12 lg:py-16">
-  {/* Left */}
-  <div className="flex items-center justify-center gap-3 sm:gap-4 w-full lg:w-auto">
-    <Image
-      className="rounded-md w-[55%] sm:w-[400px] h-auto object-cover"
-      src="/new-collection-11.jpg"
-      alt="New Collection 1"
-      width={400}
-      height={200}
-    />
-    <Image
-      className="rounded-md w-[40%] sm:w-[300px] h-auto object-cover"
-      src="/new-collection-22.jpg"
-      alt="New Collection 2"
-      width={300}
-      height={200}
-    />
-  </div>
+      
+      {/* New Collections */}
+      <section className="flex flex-col lg:flex-row justify-evenly items-center gap-10 lg:gap-16 bg-white px-4 sm:px-8 lg:px-12 py-12 lg:py-16">
+        {/* Left */}
+        <div className="flex items-center justify-center gap-3 sm:gap-4 w-full lg:w-auto">
+          <Image
+            className="rounded-md w-[55%] sm:w-[400px] h-auto object-cover"
+            src="/new-collection-11.jpg"
+            alt="New Collection 1"
+            width={400}
+            height={200}
+          />
+          <Image
+            className="rounded-md w-[40%] sm:w-[300px] h-auto object-cover"
+            src="/new-collection-22.jpg"
+            alt="New Collection 2"
+            width={300}
+            height={200}
+          />
+        </div>
 
-  {/* Right */}
-  <div className="flex flex-col items-start gap-y-5 w-full sm:w-3/4 lg:w-auto lg:max-w-xs">
-    <span className="text-sm text-gray-400 font-inter font-bold">
-      New Collections
-    </span>
+        {/* Right */}
+        <div className="flex flex-col items-start gap-y-5 w-full sm:w-3/4 lg:w-auto lg:max-w-xs">
+          <span className="text-sm text-gray-400 font-inter font-bold">
+            New Collections
+          </span>
 
-    <h2 className="text-2xl sm:text-3xl font-lora">
-      House Shape Plant
-    </h2>
+          <h2 className="text-2xl sm:text-3xl font-lora">House Shape Plant</h2>
 
-    <p className="text-xs sm:text-sm text-gray-400 leading-6 max-w-xs">
-      Casual multifunctional sofa beds head elevation comfortable sofa at
-      daytime transforms into changes to a very comfortable bed at night.
-    </p>
-  </div>
-</section>
+          <p className="text-xs sm:text-sm text-gray-400 leading-6 max-w-xs">
+            Casual multifunctional sofa beds head elevation comfortable sofa at
+            daytime transforms into changes to a very comfortable bed at night.
+          </p>
+        </div>
+      </section>
+      <LatestProducts />
     </div>
   );
 };

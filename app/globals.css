@@ -167,3 +167,42 @@
   background-color: #2e7d32;
   opacity: 1;
 }
+
+
+
+/* Swiper Navigation */
+.swiper-button-next,
+.swiper-button-prev {
+  top: auto !important;
+  bottom: 0 !important;
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 !important;
+  border-radius: 50%;
+  background-color: #166534;
+  color: white !important;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Center Navigation */
+.swiper-button-prev {
+  left: calc(50% - 52px) !important;
+}
+
+.swiper-button-next {
+  right: calc(50% - 52px) !important;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background-color:#2d6a4f;
+  transform: scale(1.08);
+}
+
+
+/* Pagination */
+.swiper-pagination {
+  display: none;
+}
+
