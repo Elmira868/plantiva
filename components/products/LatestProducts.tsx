@@ -3,15 +3,18 @@
 import { api } from "@/convex/_generated/api";
 import { useQuery } from "convex/react";
 import Image from "next/image";
-import Link from "next/link";
+import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
+import ProductDetails from "@/components/products/ProductDetails";
+import type { Product } from "@/lib/types";
 
 import "swiper/css";
 import "swiper/css/navigation";
 
 const LatestProducts = () => {
   const plants = useQuery(api.latestProducts.get);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -66,15 +69,14 @@ const LatestProducts = () => {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
 
-                  {/* Product Details Button */}
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <Link
-                      href={`/plants/${plant._id}`}
-                      className="absolute inset-0 flex items-center font-inter text-white justify-center bg-black/30 opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100"
-                    >
-                      View Details
-                    </Link>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProduct(plant)}
+                    aria-label={`View details for ${plant.name}`}
+                    className="absolute inset-0 flex items-center justify-center bg-black/30 font-inter text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-visible:opacity-100"
+                  >
+                    View Details
+                  </button>
                 </div>
                 {/* Text Box */}
                 <div className="space-y-3 p-4">
@@ -115,6 +117,14 @@ const LatestProducts = () => {
           ))}
         </Swiper>
       )}
+
+      <ProductDetails
+        product={selectedProduct}
+        open={selectedProduct !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelectedProduct(null);
+        }}
+      />
     </section>
   );
 };
