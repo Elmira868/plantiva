@@ -2,6 +2,7 @@ import HeroSlider from "@/components/shared/HeroSlider";
 import LatestProducts from "@/components/products/LatestProducts";
 import { featuresItem } from "@/constants/features";
 import Image from "next/image";
+import Categories from "@/components/Categories";
 
 const HomePage = () => {
   return (
@@ -64,7 +65,10 @@ const HomePage = () => {
           </p>
         </div>
       </section>
+      {/* Latest Products */}
       <LatestProducts />
+      {/* Categories */}
+      <Categories/>
     </div>
   );
 };
