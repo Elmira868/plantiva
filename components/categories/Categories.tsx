@@ -1,61 +1,23 @@
-
 import Image from "next/image";
 import Link from "next/link";
 
-type Category = {
-  image: string;
-  title: string;
-  href: string;
-  className: string;
-};
-
-const categories: Category[] = [
-  {
-    image: "/categories/garden-plants.jpg",
-    title: "Garden Plants",
-    href: "/categories/garden-plants",
-    className: "garden",
-  },
-  {
-    image: "/categories/house-plants.jpg",
-    title: "House Plants",
-    href: "/categories/house-plants",
-    className: "house",
-  },
-  {
-    image: "/categories/office-plants.jpg",
-    title: "Office Plants",
-    href: "/categories/office-plants",
-    className: "office",
-  },
-  {
-    image: "/categories/small-plants.jpg",
-    title: "Small Plants",
-    href: "/categories/small-plants",
-    className: "small",
-  },
-  {
-    image: "/categories/succulent.jpg",
-    title: "Succulents",
-    href: "/categories/succulents",
-    className: "succulent",
-  },
-];
+import { categories } from "@/lib/categories";
 
 const Categories = () => {
   return (
     <section className="bg-white py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
         {/* Categories Grid */}
-        <div className="
+        <div
+          className="
           grid grid-cols-2 gap-3
           sm:grid-cols-3
           lg:grid-cols-4 lg:grid-rows-[190px_190px]
           lg:gap-4
           xl:grid-rows-[220px_220px]
-        ">
-          {categories.map((category) => (
+        "
+        >
+          {categories.map((category, index) => (
             <Link
               key={category.href}
               href={category.href}
@@ -63,11 +25,7 @@ const Categories = () => {
                 group relative min-h-32.5 overflow-hidden
                 rounded-xl sm:min-h-42.5
                 lg:min-h-0
-                ${category.className === "garden" ? "col-span-2 row-span-2" : ""}
-                ${category.className === "house" ? "col-span-1 row-span-1" : ""}
-                ${category.className === "office" ? "col-span-1 row-span-1" : ""}
-                ${category.className === "small" ? "col-span-1 row-span-1" : ""}
-                ${category.className === "succulent" ? "col-span-1 row-span-1" : ""}
+                ${index === 0 ? "col-span-2 row-span-2" : "col-span-1 row-span-1"}
               `}
             >
               <Image
@@ -92,7 +50,6 @@ const Categories = () => {
             </Link>
           ))}
         </div>
-
       </div>
     </section>
   );

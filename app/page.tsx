@@ -2,7 +2,7 @@ import HeroSlider from "@/components/shared/HeroSlider";
 import LatestProducts from "@/components/products/LatestProducts";
 import { featuresItem } from "@/constants/features";
 import Image from "next/image";
-import Categories from "@/components/Categories";
+import Categories from "@/components/categories/Categories";
 
 const HomePage = () => {
   return (

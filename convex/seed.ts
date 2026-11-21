@@ -1,6 +1,7 @@
 
 import { internalMutation } from "./_generated/server";
 
+
 const initialPlants = [
   {
     name: "Monstera",
@@ -9,7 +10,7 @@ const initialPlants = [
     description:
       "A popular tropical houseplant known for its large, beautiful leaves with natural splits.",
     price: 35,
-    category: "Indoor Plants",
+    category: "house-plants",
     light: "Bright indirect light",
     watering: "Water when the top 2-3 inches of soil are dry",
     temperature: "18-30°C",
@@ -24,7 +25,7 @@ const initialPlants = [
     description:
       "A hardy indoor plant with upright leaves that requires minimal maintenance.",
     price: 22,
-    category: "Indoor Plants",
+    category: "house-plants",
     light: "Low to bright indirect light",
     watering: "Water every 2-4 weeks, allowing soil to dry completely",
     temperature: "15-30°C",
@@ -39,7 +40,7 @@ const initialPlants = [
     description:
       "A trailing tropical plant with heart-shaped green leaves and golden patterns.",
     price: 18,
-    category: "Indoor Plants",
+    category: "house-plants",
     light: "Medium to bright indirect light",
     watering: "Water when the top layer of soil becomes dry",
     temperature: "18-29°C",
@@ -54,7 +55,7 @@ const initialPlants = [
     description:
       "An elegant indoor plant featuring dark green leaves and beautiful white flowers.",
     price: 28,
-    category: "Flowering Plants",
+    category: "house-plants",
     light: "Medium indirect light",
     watering: "Water when the soil surface starts to dry",
     temperature: "18-27°C",
@@ -69,7 +70,7 @@ const initialPlants = [
     description:
       "A popular succulent with thick green leaves that stores water and needs little care.",
     price: 15,
-    category: "Succulents",
+    category: "succulents",
     light: "Bright indirect light",
     watering: "Water deeply after the soil has completely dried",
     temperature: "15-30°C",
@@ -84,7 +85,7 @@ const initialPlants = [
     description:
       "A decorative tropical plant with large, glossy leaves and an attractive appearance.",
     price: 32,
-    category: "Indoor Plants",
+    category: "house-plants",
     light: "Bright indirect light",
     watering: "Water when the top 1-2 inches of soil are dry",
     temperature: "18-29°C",
@@ -99,7 +100,7 @@ const initialPlants = [
     description:
       "A long-living succulent with thick branches and rounded fleshy green leaves.",
     price: 20,
-    category: "Succulents",
+    category: "succulents",
     light: "Bright indirect light",
     watering: "Water when the soil is completely dry",
     temperature: "18-24°C",
@@ -114,7 +115,7 @@ const initialPlants = [
     description:
       "A tropical palm with graceful feather-like leaves that adds a fresh look to interiors.",
     price: 45,
-    category: "Indoor Plants",
+    category: "house-plants",
     light: "Bright indirect light",
     watering: "Keep soil slightly moist but avoid waterlogging",
     temperature: "18-27°C",
@@ -123,6 +124,7 @@ const initialPlants = [
     isAvailable: true,
   },
 ];
+
 
 export const seedPlants = internalMutation({
   args: {},
@@ -146,3 +148,4 @@ export const seedPlants = internalMutation({
     };
   },
 });
+
