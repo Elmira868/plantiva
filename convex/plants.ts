@@ -24,3 +24,11 @@ export const getPlantsByCategory = query({
     return await ctx.db.query("plants").collect();
   },
 });
+
+
+
+export const getAllPlants = query({
+  handler: async (ctx) => {
+    return await ctx.db.query("plants").collect();
+  },
+});

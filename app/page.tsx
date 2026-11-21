@@ -3,6 +3,7 @@ import LatestProducts from "@/components/products/LatestProducts";
 import { featuresItem } from "@/constants/features";
 import Image from "next/image";
 import Categories from "@/components/categories/Categories";
+import AllProductsSlider from "@/components/products/AllProductsSlider";
 
 const HomePage = () => {
   return (
@@ -69,6 +70,8 @@ const HomePage = () => {
       <LatestProducts />
       {/* Categories */}
       <Categories/>
+      {/* All Products */}
+      <AllProductsSlider/>
     </div>
   );
 };
