@@ -4,6 +4,7 @@ import { featuresItem } from "@/constants/features";
 import Image from "next/image";
 import Categories from "@/components/categories/Categories";
 import AllProductsSlider from "@/components/products/AllProductsSlider";
+import PlantReviews from "@/components/plants/PlantReviews";
 
 const HomePage = () => {
   return (
@@ -72,6 +73,7 @@ const HomePage = () => {
       <Categories/>
       {/* All Products */}
       <AllProductsSlider/>
+      <PlantReviews/>
     </div>
   );
 };

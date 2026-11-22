@@ -22,4 +22,13 @@ export default defineSchema({
   })
     .index("by_slug", ["slug"])
     .index("by_category", ["category"]),
+
+  reviews: defineTable({
+    productId: v.id("plants"),
+    userName: v.string(),
+    rating: v.number(),
+    comment: v.string(),
+    imageUrl: v.optional(v.string()),
+    createdAt: v.number(),
+  }).index("by_product", ["productId"]),
 });

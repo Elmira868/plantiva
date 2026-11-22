@@ -12,7 +12,9 @@ import type * as auth from "../auth.js";
 import type * as http from "../http.js";
 import type * as latestProducts from "../latestProducts.js";
 import type * as plants from "../plants.js";
+import type * as reviews from "../reviews.js";
 import type * as seed from "../seed.js";
+import type * as seedReviews from "../seedReviews.js";
 import type * as updateCategories from "../updateCategories.js";
 
 import type {
@@ -26,7 +28,9 @@ declare const fullApi: ApiFromModules<{
   http: typeof http;
   latestProducts: typeof latestProducts;
   plants: typeof plants;
+  reviews: typeof reviews;
   seed: typeof seed;
+  seedReviews: typeof seedReviews;
   updateCategories: typeof updateCategories;
 }>;
 

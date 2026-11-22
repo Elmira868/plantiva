@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -22,7 +21,9 @@ const AllProductsSlider = () => {
 
   return (
     <section className="w-full min-w-0">
-        <h1 className="text-center text-primary font-lora font-semibold text-xl md:text-2xl lg:text-4xl my-4 md:mt-8 lg:my-10">All Products</h1>
+      <h1 className="text-center text-primary font-lora font-semibold text-xl md:text-2xl lg:text-4xl my-4 md:mt-8 lg:my-10">
+        All Products
+      </h1>
       <Swiper
         modules={[Grid, Pagination, Navigation]}
         slidesPerView={2}
