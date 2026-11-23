@@ -31,4 +31,29 @@ export default defineSchema({
     imageUrl: v.optional(v.string()),
     createdAt: v.number(),
   }).index("by_product", ["productId"]),
+
+news: defineTable({
+  title: v.string(),
+  slug: v.string(),
+  excerpt: v.string(),
+  content: v.string(),
+  imageStorageId: v.optional(v.id("_storage")),
+  imageUrl: v.optional(v.string()),
+  author: v.string(),
+  isPublished: v.boolean(),
+  createdAt: v.number(),
+})
+  .index("by_slug", ["slug"])
+  .index("by_published_createdAt", [
+    "isPublished",
+    "createdAt",
+  ]),
+
+newsComments: defineTable({
+  newsId: v.id("news"),
+  userId: v.string(),
+  content: v.string(),
+  createdAt: v.number(),
+}).index("by_news", ["newsId"]),
+
 });

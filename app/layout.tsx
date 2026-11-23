@@ -7,6 +7,7 @@ import Topbar from "@/components/topbar/Topbar";
 import { ConvexClientProvider } from "./ConvexClientProvider";
 import { Toaster } from "@/components/ui/toast";
 import Menu from '@/components/menu/Menu'
+import { Suspense } from "react";
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const inter = localFont({
@@ -107,7 +108,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       >
         <ConvexClientProvider>
           <Topbar />
-          <Menu/>
+          <Suspense fallback={<nav aria-label="Main navigation" className="h-12 border-b border-gray-100 bg-white" />}>
+            <Menu />
+          </Suspense>
           {children}
           <Toaster/>
         </ConvexClientProvider>

@@ -99,7 +99,7 @@ const PlantReviews = () => {
         className="pb-2"
       >
         {reviews.map((review) => (
-          <SwiperSlide key={review._id} className="h-auto">
+          <SwiperSlide key={review._id} className="h-auto mb-8">
             <article className="flex h-full flex-col gap-4  border bg-card p-5 transition-colors hover:border-foreground/20">
               {/* User */}
               <div className="flex items-center gap-3">

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Categories from "@/components/categories/Categories";
 import AllProductsSlider from "@/components/products/AllProductsSlider";
 import PlantReviews from "@/components/plants/PlantReviews";
+import LatestNews from "@/components/news/LatestNews";
 
 const HomePage = () => {
   return (
@@ -74,6 +75,7 @@ const HomePage = () => {
       {/* All Products */}
       <AllProductsSlider/>
       <PlantReviews/>
+      <LatestNews/>
     </div>
   );
 };
