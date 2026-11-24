@@ -95,7 +95,7 @@ const LatestNews = ({ showAll = false }: LatestNewsProps) => {
               className="block"
             >
               {/* Image */}
-              <div className="relative mb-4 aspect-[4/3] overflow-hidden rounded-xl bg-gray-100">
+              <div className="relative mb-4 aspect-4/3 overflow-hidden rounded-xl bg-gray-100">
                 {item.imageUrl ? (
                   <Image
                     src={item.imageUrl}

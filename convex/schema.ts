@@ -54,6 +54,12 @@ newsComments: defineTable({
   userId: v.string(),
   content: v.string(),
   createdAt: v.number(),
-}).index("by_news", ["newsId"]),
+  userName: v.string(),
+})
+  .index("by_news", ["newsId"])
+  .index("by_news_createdAt", ["newsId", "createdAt"])
+  .index("by_user", ["userId"]),
+
+
 
 });

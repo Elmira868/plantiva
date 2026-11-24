@@ -33,7 +33,7 @@ const HomePage = () => {
           </div>
         ))}
       </section>
-      
+
       {/* New Collections */}
       <section className="flex flex-col lg:flex-row justify-evenly items-center gap-10 lg:gap-16 bg-white px-4 sm:px-8 lg:px-12 py-12 lg:py-16">
         {/* Left */}
@@ -71,11 +71,13 @@ const HomePage = () => {
       {/* Latest Products */}
       <LatestProducts />
       {/* Categories */}
-      <Categories/>
+      <Categories />
       {/* All Products */}
-      <AllProductsSlider/>
-      <PlantReviews/>
-      <LatestNews/>
+      <AllProductsSlider />
+      {/* Plant Review */}
+      <PlantReviews />
+      {/* Latest News */}
+      <LatestNews />
     </div>
   );
 };
