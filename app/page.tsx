@@ -6,6 +6,7 @@ import Categories from "@/components/categories/Categories";
 import AllProductsSlider from "@/components/products/AllProductsSlider";
 import PlantReviews from "@/components/plants/PlantReviews";
 import LatestNews from "@/components/news/LatestNews";
+import { logos } from "@/constants/logos";
 
 const HomePage = () => {
   return (
@@ -68,16 +69,27 @@ const HomePage = () => {
           </p>
         </div>
       </section>
-      {/* Latest Products */}
       <LatestProducts />
-      {/* Categories */}
       <Categories />
-      {/* All Products */}
       <AllProductsSlider />
-      {/* Plant Review */}
       <PlantReviews />
-      {/* Latest News */}
       <LatestNews />
+      {/* Logo Section */}
+      <section className="bg-white py-16">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-6 items-center">
+          {logos.map((logo) => (
+            <div key={logo.id} className="flex items-center justify-center">
+              <Image
+                src={logo.src}
+                alt={logo.alt}
+                width={120}
+                height={80}
+                className="w-full max-w-24 h-16 object-contain"
+              />
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 };
