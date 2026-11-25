@@ -8,6 +8,7 @@ import { ConvexClientProvider } from "./ConvexClientProvider";
 import { Toaster } from "@/components/ui/toast";
 import Menu from '@/components/menu/Menu'
 import { Suspense } from "react";
+import Footer from "@/components/shared/Footer";
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const inter = localFont({
@@ -113,6 +114,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </Suspense>
           {children}
           <Toaster/>
+          <Footer/>
         </ConvexClientProvider>
       </body>
     </html>
