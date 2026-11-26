@@ -9,6 +9,7 @@ import { Toaster } from "@/components/ui/toast";
 import Menu from '@/components/menu/Menu'
 import { Suspense } from "react";
 import Footer from "@/components/shared/Footer";
+import { CartProvider } from "@/lib/cart-context";
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const inter = localFont({
@@ -108,13 +109,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className={`min-h-full flex flex-col ${inter.variable} ${lora.variable} ${montserrat.variable}`}
       >
         <ConvexClientProvider>
-          <Topbar />
-          <Suspense fallback={<nav aria-label="Main navigation" className="h-12 border-b border-gray-100 bg-white" />}>
-            <Menu />
-          </Suspense>
-          {children}
-          <Toaster/>
-          <Footer/>
+          <CartProvider>
+            <Topbar />
+            <Suspense fallback={<nav aria-label="Main navigation" className="h-12 border-b border-gray-100 bg-white" />}>
+              <Menu />
+            </Suspense>
+            {children}
+            <Toaster/>
+            <Footer/>
+          </CartProvider>
         </ConvexClientProvider>
       </body>
     </html>

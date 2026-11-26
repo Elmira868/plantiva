@@ -15,6 +15,9 @@ import { Input } from "@/components/ui/input";
 
 import type { Product } from "@/lib/types";
 import MainButton from "../shared/Button";
+import { useCart } from "@/lib/cart-context";
+import { toast } from "@/components/ui/toast";
+import { useState } from "react";
 
 type ProductDetailsProps = {
   product: Product | null;
@@ -27,15 +30,38 @@ export default function ProductDetails({
   open,
   onOpenChange,
 }: ProductDetailsProps) {
+  const { addItem, isReady } = useCart();
+  const [quantity, setQuantity] = useState("1");
+
   if (!product) return null;
 
+  const parsedQuantity = Number(quantity);
+  const quantityIsValid =
+    Number.isInteger(parsedQuantity) && parsedQuantity > 0;
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (!nextOpen) setQuantity("1");
+    onOpenChange(nextOpen);
+  };
+
+  const handleAddToCart = () => {
+    if (!product.isAvailable || !quantityIsValid || !isReady) return;
+
+    addItem(product, parsedQuantity);
+    toast.add({
+      title: `${product.name} added to your cart.`,
+      type: "success",
+    });
+    handleOpenChange(false);
+  };
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="w-[calc(100%-2rem)] sm:max-w-3xl max-h-[90dvh] overflow-y-auto p-4 sm:p-6">
 
         {/* Header */}
         <DialogHeader className="text-left">
-          <DialogTitle className="font-heading text-xl sm:text-2xl font-bold">
+          <DialogTitle className="font-heading font-montserrat text-xl sm:text-2xl font-bold">
             {product.name}
           </DialogTitle>
         </DialogHeader>
@@ -88,12 +114,21 @@ export default function ProductDetails({
                 id="product-quantity"
                 type="number"
                 min="1"
-                defaultValue="1"
+                step="1"
+                value={quantity}
+                onChange={(event) => setQuantity(event.target.value)}
+                aria-invalid={!quantityIsValid}
                 className="w-full sm:max-w-28"
               />
 
-              <MainButton>
-                Add To Cart
+              <MainButton
+                type="button"
+                onClick={handleAddToCart}
+                disabled={
+                  !product.isAvailable || !quantityIsValid || !isReady
+                }
+              >
+                {product.isAvailable ? "Add To Cart" : "Unavailable"}
               </MainButton>
             </div>
 
