@@ -31,8 +31,8 @@ export const menuItems = [
     ]
   },
   {
-    "title": "Pots & Planters",
-    "href": "/pots"
+    "title": "Planters",
+    "href": "/pages/planters"
   },
   {
     "title": "Plant Care",

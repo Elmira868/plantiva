@@ -61,5 +61,21 @@ newsComments: defineTable({
   .index("by_user", ["userId"]),
 
 
+planters: defineTable({
+  name: v.string(),
+  slug: v.string(),
+  description: v.string(),
+  price: v.number(),
+  imageUrl: v.string(),
+
+  material: v.string(),
+  color: v.string(),
+  size: v.string(),
+
+  isAvailable: v.boolean(),
+})
+  .index("by_slug", ["slug"])
+  .index("by_price", ["price"]),
+
 
 });
