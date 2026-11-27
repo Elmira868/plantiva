@@ -1,52 +1,157 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { api } from "@/convex/_generated/api";
 import { useQuery } from "convex/react";
-import Image from "next/image";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 
-const PRODUCTS_PER_PAGE = 10;
+import PlanterFilters from "@/components/planters/PlanterFilters";
+import PlanterGrid from "@/components/planters/PlanterGrid";
+import PlanterToolbar from "@/components/planters/PlanterToolbar";
+import PlanterPagination from "@/components/planters/PlanterPagination";
+import MobileFilterDrawer from "@/components/planters/MobileFilterDrawer";
+
+const PRODUCTS_PER_PAGE = 5;
 
 const PlantersPage = () => {
+  // Fetch all planters from Convex
   const planters = useQuery(api.planters.getAllPlanters);
+
+  // Manage filter states
+  const [selectedColors, setSelectedColors] = useState<string[]>([]);
+  const [priceRange, setPriceRange] = useState<{
+    min: number;
+    max: number;
+  } | null>(null);
+
+  // Manage pagination and mobile filter states
   const [currentPage, setCurrentPage] = useState(1);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
-  if (planters === undefined) {
-    return (
-      <div className="flex min-h-96 items-center justify-center">
-        <p className="text-sm text-gray-500">Loading planters...</p>
-      </div>
-    );
-  }
+  // Calculate the minimum and maximum product prices
+  const { minPrice, maxPrice } = useMemo(() => {
+    if (!planters || planters.length === 0) {
+      return { minPrice: 0, maxPrice: 0 };
+    }
 
-  if (planters.length === 0) {
-    return (
-      <div className="flex min-h-96 items-center justify-center">
-        <p className="text-gray-500">No planters found.</p>
-      </div>
-    );
-  }
+    const prices = planters.map((planter) => planter.price);
 
-  const totalPages = Math.ceil(planters.length / PRODUCTS_PER_PAGE);
+    return {
+      minPrice: Math.min(...prices),
+      maxPrice: Math.max(...prices),
+    };
+  }, [planters]);
 
+  // Filter products by price and color
+  const filteredPlanters = useMemo(() => {
+    if (!planters) return [];
+
+    const min = priceRange?.min ?? minPrice;
+    const max = priceRange?.max ?? maxPrice;
+
+    return planters.filter((planter) => {
+      const matchesPrice =
+        planter.price >= min && planter.price <= max;
+
+      const matchesColor =
+        selectedColors.length === 0 ||
+        selectedColors.includes(planter.color.toLowerCase());
+
+      return matchesPrice && matchesColor;
+    });
+  }, [planters, priceRange, selectedColors, minPrice, maxPrice]);
+
+  // Calculate the total number of pages
+  const totalPages = Math.ceil(
+    filteredPlanters.length / PRODUCTS_PER_PAGE
+  );
+
+  // Keep the current page within the valid range
+  useEffect(() => {
+    if (currentPage > totalPages && totalPages > 0) {
+      setCurrentPage(totalPages);
+    }
+  }, [currentPage, totalPages]);
+
+  // Prevent background scrolling when the mobile filter is open
+  useEffect(() => {
+    document.body.style.overflow = filtersOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filtersOpen]);
+
+  // Calculate the starting index for the current page
   const startIndex = (currentPage - 1) * PRODUCTS_PER_PAGE;
 
-  const currentPlanters = planters.slice(
+  // Get products for the current page
+  const currentPlanters = filteredPlanters.slice(
     startIndex,
     startIndex + PRODUCTS_PER_PAGE
   );
 
+  // Count the active filters
+  const activeFilterCount =
+    selectedColors.length + (priceRange ? 1 : 0);
+
+  // Handle price filter changes
+  const handlePriceChange = (min: number, max: number) => {
+    setPriceRange({ min, max });
+    setCurrentPage(1);
+  };
+
+  // Handle color filter changes
+  const handleColorChange = (colors: string[]) => {
+    setSelectedColors(colors);
+    setCurrentPage(1);
+  };
+
+  // Reset all active filters
+  const handleClearFilters = () => {
+    setSelectedColors([]);
+    setPriceRange(null);
+    setCurrentPage(1);
+  };
+
+  // Navigate between pages and scroll to the top
+  const goToPage = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Display a loading state while fetching products
+  if (planters === undefined) {
+    return (
+      <div className="flex min-h-96 items-center justify-center">
+        <p className="text-sm text-gray-500">
+          Loading planters...
+        </p>
+      </div>
+    );
+  }
+
+  // Display an empty state when no products are available
+  if (planters.length === 0) {
+    return (
+      <div className="flex min-h-96 items-center justify-center">
+        <p className="text-gray-500">
+          No planters found.
+        </p>
+      </div>
+    );
+  }
+
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      {/* Header */}
-      <div className="mb-10 text-center sm:mb-14">
-        <p className="mb-3 text-xs  font-medium font-inter uppercase tracking-[0.25em] text-gray-500">
+    <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+
+      {/* Page Header */}
+      <header className="mb-8 text-center sm:mb-12">
+        <p className="mb-3 font-inter text-xs font-medium uppercase tracking-[0.25em] text-gray-500">
           Find Your Perfect Match
         </p>
 
-        <h1 className="text-3xl font-semibold font-lora tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
+        <h1 className="font-lora text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
           Pots & Planters
         </h1>
 
@@ -54,120 +159,74 @@ const PlantersPage = () => {
           Discover beautiful pots and planters designed to bring
           nature and style into your living space.
         </p>
-      </div>
+      </header>
 
-      {/* Products Count */}
-      <div className="mb-6 flex items-center justify-between border-b border-gray-200 pb-4">
-        <p className="text-sm font-medium font-inter text-gray-700">
-          All Planters
-          <span className="ml-2 text-gray-400">
-            ({planters.length} products)
-          </span>
-        </p>
+      {/* Main Content Layout */}
+      <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[17rem_minmax(0,1fr)]">
 
-        <p className="text-xs font-inter text-gray-500">
-          Showing {startIndex + 1}-
-          {Math.min(startIndex + PRODUCTS_PER_PAGE, planters.length)}
-        </p>
-      </div>
+        {/* Desktop Filter Sidebar */}
+        <aside className="hidden lg:block">
+          <div className="mt-40 rounded-2xl border border-gray-100 bg-white p-6">
 
-      {/* Products Grid */}
-      <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4">
-        {currentPlanters.map((planter) => (
-          <div key={planter._id} className="group min-w-0">
-            {/* Image */}
-            <div className="relative aspect-4/5 overflow-hidden rounded-xl bg-gray-100">
-              <Image
-                src={planter.imageUrl}
-                alt={planter.name}
-                fill
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
+            <h2 className="mb-6 font-montserrat text-sm font-semibold text-gray-900">
+              Filters
+            </h2>
 
-              {!planter.isAvailable && (
-                <span className="absolute left-2 top-2 rounded-full bg-white/90 px-3 py-1 text-[10px] font-medium text-gray-600 sm:left-3 sm:top-3 sm:text-xs">
-                  Out of Stock
-                </span>
-              )}
+            <PlanterFilters
+              minPrice={minPrice}
+              maxPrice={maxPrice}
+              selectedColors={selectedColors}
+              onPriceChange={handlePriceChange}
+              onColorChange={handleColorChange}
+            />
 
-              <button
-                type="button"
-                disabled={!planter.isAvailable}
-                aria-label={`View ${planter.name}`}
-                className="absolute bottom-3 right-3 flex size-9 items-center justify-center rounded-full bg-secondary text-white shadow-sm transition-all hover:bg-white hover:text-secondary cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 sm:size-10"
-              >
-                <ArrowUpRight size={18} />
-              </button>
-            </div>
-
-            {/* Details */}
-            <div className="pt-4">
-              <h2 className="mb-2 text-sm font-montserrat font-medium leading-6 text-gray-900 sm:text-base">
-                {planter.name}
-              </h2>
-
-              <p className="text-xs text-gray-500 sm:text-sm font-inter">
-                {planter.material} · {planter.size}
-              </p>
-
-              <div className="mt-3 flex items-center justify-between">
-                <p className="text-sm font-semibold font-inter text-gray-900 sm:text-base">
-                  ${planter.price}
-                </p>
-
-                <span className="text-xs text-gray-400 font-inter">
-                  {planter.color}
-                </span>
-              </div>
-            </div>
           </div>
-        ))}
+        </aside>
+
+        {/* Products Section */}
+        <section className="min-w-0">
+
+          {/* Product Toolbar */}
+          <PlanterToolbar
+            totalProducts={filteredPlanters.length}
+            startIndex={startIndex}
+            productsPerPage={PRODUCTS_PER_PAGE}
+            activeFilterCount={activeFilterCount}
+            onOpenFilters={() => setFiltersOpen(true)}
+          />
+
+          {/* Product Grid */}
+          <PlanterGrid
+            planters={currentPlanters}
+            activeFilterCount={activeFilterCount}
+            onClearFilters={handleClearFilters}
+          />
+
+          {/* Pagination */}
+          <PlanterPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={goToPage}
+          />
+
+        </section>
       </div>
 
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="mt-12 flex items-center justify-center gap-2">
-          <button
-            type="button"
-            onClick={() => setCurrentPage((prev) => prev - 1)}
-            disabled={currentPage === 1}
-            aria-label="Previous page"
-            className="flex size-9 items-center justify-center rounded-full border border-gray-200 text-secondary transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            <ChevronLeft size={18} />
-          </button>
+      {/* Mobile Filter Drawer */}
+      <MobileFilterDrawer
+        isOpen={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        totalProducts={filteredPlanters.length}
+      >
+        <PlanterFilters
+          minPrice={minPrice}
+          maxPrice={maxPrice}
+          selectedColors={selectedColors}
+          onPriceChange={handlePriceChange}
+          onColorChange={handleColorChange}
+        />
+      </MobileFilterDrawer>
 
-          {Array.from({ length: totalPages }, (_, index) => index + 1).map(
-            (page) => (
-              <button
-                key={page}
-                type="button"
-                onClick={() => setCurrentPage(page)}
-                aria-label={`Page ${page}`}
-                aria-current={currentPage === page ? "page" : undefined}
-                className={`size-9 rounded-full text-sm transition ${
-                  currentPage === page
-                    ? "bg-secondary text-white"
-                    : "text-secondary hover:bg-white"
-                }`}
-              >
-                {page}
-              </button>
-            )
-          )}
-
-          <button
-            type="button"
-            onClick={() => setCurrentPage((prev) => prev + 1)}
-            disabled={currentPage === totalPages}
-            aria-label="Next page"
-            className="flex size-9 items-center justify-center rounded-full border border-gray-200 text-secondary transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            <ChevronRight size={18} />
-          </button>
-        </div>
-      )}
     </main>
   );
 };
