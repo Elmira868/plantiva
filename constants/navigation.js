@@ -36,7 +36,7 @@ export const menuItems = [
   },
   {
     "title": "Plant Care",
-    "href": "/plant-care"
+    "href": "/pages/plant-care"
   },
   {
     "title": "About Us",
