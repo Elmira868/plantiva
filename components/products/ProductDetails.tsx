@@ -140,9 +140,11 @@ export default function ProductDetails({
                 Scientific Name
               </h3>
 
-              <p className="text-sm text-gray-500 italic">
-                {product.scientificName}
-              </p>
+              {"scientificName" in product && product.scientificName && (
+                <p className="text-sm text-gray-500 italic">
+                  {product.scientificName}
+                </p>
+              )}
             </div>
 
           </div>
