@@ -46,7 +46,7 @@ const PlantCarePage = () => {
           </div>
 
           {/* Hero Image */}
-          <div className="relative h-[350px] overflow-hidden rounded-3xl md:h-[500px]">
+          <div className="relative h-87.5 overflow-hidden rounded-3xl md:h-125">
             <Image
               src="/plants/Monstera.jpg"
               alt="Green indoor plant"

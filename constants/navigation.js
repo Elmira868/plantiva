@@ -40,7 +40,7 @@ export const menuItems = [
   },
   {
     "title": "About Us",
-    "href": "/about"
+    "href": "/pages/about-us"
   },
   {
     "title": "Contact",
