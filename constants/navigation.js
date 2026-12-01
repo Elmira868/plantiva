@@ -43,7 +43,7 @@ export const menuItems = [
     "href": "/pages/about-us"
   },
   {
-    "title": "Contact",
-    "href": "/contact"
+    "title": "Contact Us",
+    "href": "/pages/contact-us"
   }
 ]
