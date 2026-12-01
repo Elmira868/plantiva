@@ -5,13 +5,14 @@ import { api } from "@/convex/_generated/api";
 import PlantCard from "../plants/PlantCard";
 
 type Props = {
-  slug: string;
+  slug?: string;
 };
 
 const CategoryProducts = ({ slug }: Props) => {
-  const plants = useQuery(api.plants.getPlantsByCategory, {
-    category: slug,
-  });
+  const plants = useQuery(
+    api.plants.getPlantsByCategory,
+    slug ? { category: slug } : {},
+  );
 
   // Loading
   if (plants === undefined) {

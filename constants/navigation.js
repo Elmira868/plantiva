@@ -9,24 +9,24 @@ export const menuItems = [
     "href": "/plants",
     "submenu": [
       {
-        "title": "Indoor Plants",
-        "href": "/plants/indoor"
+        "title": "House Plants",
+        "href": "/plants/house-plants"
       },
       {
-        "title": "Outdoor Plants",
-        "href": "/plants/outdoor"
+        "title": "Office Plants",
+        "href": "/plants/office-plants"
       },
       {
         "title": "Succulents",
         "href": "/plants/succulents"
       },
       {
-        "title": "Flowering Plants",
-        "href": "/plants/flowering"
+        "title": "Small Plants",
+        "href": "/plants/small-plants"
       },
       {
-        "title": "Tropical Plants",
-        "href": "/plants/tropical"
+        "title": "Garden Plants",
+        "href": "/plants/garden-plants"
       }
     ]
   },
