@@ -32,3 +32,36 @@ export const getAllPlants = query({
     return await ctx.db.query("plants").collect();
   },
 });
+
+export const searchPlants = query({
+  args: { searchText: v.string() },
+  handler: async (ctx, args) => {
+    const searchText = args.searchText.trim();
+
+    if (searchText.length < 2) {
+      return [];
+    }
+
+    const [nameMatches, scientificNameMatches] = await Promise.all([
+      ctx.db
+        .query("plants")
+        .withSearchIndex("search_name", (q) => q.search("name", searchText))
+        .take(8),
+      ctx.db
+        .query("plants")
+        .withSearchIndex("search_scientific_name", (q) =>
+          q.search("scientificName", searchText),
+        )
+        .take(8),
+    ]);
+
+    return [
+      ...new Map(
+        [...nameMatches, ...scientificNameMatches].map((plant) => [
+          plant._id,
+          plant,
+        ]),
+      ).values(),
+    ].slice(0, 8);
+  },
+});

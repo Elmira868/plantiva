@@ -1,9 +1,7 @@
 
 
 import Image from "next/image";
-import { ChevronDown, Menu, Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import MainButton from "../shared/Button";
+import { ChevronDown, Menu } from "lucide-react";
 
 import {
   Sheet,
@@ -16,6 +14,7 @@ import {
 import { Button } from "../ui/button";
 import Link from "next/link";
 import ShoppingCard from "./components/ShoppingCard";
+import PlantSearch from "./components/PlantSearch";
 import UserAccount from "./components/UserAccount";
 import { menuItems } from "@/constants/navigation";
 
@@ -96,18 +95,7 @@ const Topbar = () => {
 
         {/* Search */}
         <div className="order-3 w-full lg:order-0 lg:max-w-sm lg:flex-1">
-          <div className="relative flex items-center">
-            <Input
-              type="search"
-              placeholder="Search plants..."
-              className="h-11 rounded-full border-gray-200 bg-gray-50 pr-24 pl-4 text-sm focus-visible:ring-green-600"
-            />
-
-            <MainButton className="absolute right-1 top-1/2 flex h-9 -translate-y-1/2 items-center gap-2 rounded-full px-4 hover:cursor-pointer">
-              <Search size={16} />
-              <span>Search</span>
-            </MainButton>
-          </div>
+          <PlantSearch />
         </div>
 
         {/* Actions */}

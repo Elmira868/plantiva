@@ -21,7 +21,13 @@ export default defineSchema({
     isAvailable: v.boolean(),
   })
     .index("by_slug", ["slug"])
-    .index("by_category", ["category"]),
+    .index("by_category", ["category"])
+    .searchIndex("search_name", {
+      searchField: "name",
+    })
+    .searchIndex("search_scientific_name", {
+      searchField: "scientificName",
+    }),
 
   reviews: defineTable({
     productId: v.id("plants"),
