@@ -1,8 +1,10 @@
 
+import { Suspense } from "react";
 import { Mail, MapPin, Phone, Leaf } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
+import CurrentYear from "./CurrentYear";
 
 const Footer = () => {
   return (
@@ -122,7 +124,11 @@ const Footer = () => {
 
         <div className="pt-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-center sm:text-left">
           <p className="text-xs text-gray-500">
-            © {new Date().getFullYear()} Plantiva. All rights reserved.
+            ©{" "}
+            <Suspense fallback={<span>...</span>}>
+              <CurrentYear />
+            </Suspense>{" "}
+            Plantiva. All rights reserved.
           </p>
 
           <p className="text-xs text-gray-500">

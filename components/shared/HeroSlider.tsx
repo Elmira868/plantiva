@@ -4,15 +4,13 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectFade, Pagination } from "swiper/modules";
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 import MainButton from "./Button";
 
 import "swiper/css";
 import "swiper/css/effect-fade";
 import "swiper/css/pagination";
-import { useEffect, useState } from "react";
-
-
 const slides = [
   {
     id: 1,
@@ -30,14 +28,7 @@ const slides = [
   },
 ];
 
-const HeroSlider = () => {
-
-  const [year , setYear] = useState<number | null>(null)
-
-useEffect(() => {
-  setYear(new Date().getFullYear());
-}, []);
-
+const HeroSlider = ({ year }: { year: ReactNode }) => {
   return (
     <section className="w-full">
       <Swiper
@@ -65,7 +56,7 @@ useEffect(() => {
               <div className="absolute inset-0 flex items-center">
                 <div className="container mx-auto flex flex-col items-start px-6 sm:px-10 lg:px-16">
                   <span className="mb-4 font-lora text-sm font-bold text-gray-400 sm:text-base">
-                    {slide.subtitle} 2026
+                    {slide.subtitle} {year}
                   </span>
 
                   <h1 className="mb-6 max-w-[320px] font-lora text-3xl font-bold leading-tight sm:max-w-lg sm:text-4xl lg:text-6xl">

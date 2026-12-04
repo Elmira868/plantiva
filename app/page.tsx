@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import HeroSlider from "@/components/shared/HeroSlider";
+import CurrentYear from "@/components/shared/CurrentYear";
 import LatestProducts from "@/components/products/LatestProducts";
 import { featuresItem } from "@/constants/features";
 import Image from "next/image";
@@ -12,7 +14,13 @@ const HomePage = () => {
   return (
     <div>
       {/* Hero Slider */}
-      <HeroSlider />
+      <HeroSlider
+        year={
+          <Suspense fallback={<span>...</span>}>
+            <CurrentYear />
+          </Suspense>
+        }
+      />
       {/* Features */}
       <section className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 rounded-xl py-4">
         {featuresItem.map((feature) => (
