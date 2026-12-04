@@ -11,6 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "../ui/card";
+import { formatDate } from "@/lib/date";
 import NewsCommentForm from "./NewsCommentForm";
 import NewsComments from "./NewsComments";
 
@@ -70,7 +71,7 @@ const NewsDetail = ({ slug }: NewsDetailProps) => {
 
           <div className="mt-4 flex items-center gap-2 font-inter text-sm text-gray-500">
             <CalendarDays size={16} />
-            {new Date(news.createdAt).toLocaleDateString("en-US")}
+            {formatDate(news.createdAt)}
           </div>
 
           {news.imageUrl && (
@@ -131,14 +132,11 @@ const NewsDetail = ({ slug }: NewsDetailProps) => {
                             aria-hidden="true"
                             className="size-3.5"
                           />
-                          {new Date(item.createdAt).toLocaleDateString(
-                            "en-US",
-                            {
-                              year: "numeric",
-                              month: "short",
-                              day: "numeric",
-                            },
-                          )}
+                          {formatDate(item.createdAt, {
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric",
+                          })}
                         </time>
                         <p className="mt-2 line-clamp-2 font-inter text-sm leading-5 text-muted-foreground">
                           {item.excerpt}

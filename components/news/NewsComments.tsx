@@ -10,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from "../ui/card";
+import { formatDate } from "@/lib/date";
 
 type NewsCommentsProps = {
   newsId: Id<"news">;
@@ -61,10 +62,9 @@ const NewsComments = ({ newsId }: NewsCommentsProps) => {
                     className="font-inter text-xs text-muted-foreground"
                     dateTime={new Date(comment.createdAt).toISOString()}
                   >
-                    {new Intl.DateTimeFormat("en-US", {
+                    {formatDate(comment.createdAt, {
                       dateStyle: "medium",
-                      timeZone: "UTC",
-                    }).format(comment.createdAt)}
+                    })}
                   </time>
                 </div>
                 <p className="mt-2 whitespace-pre-wrap break-words font-inter text-sm leading-6 text-muted-foreground">

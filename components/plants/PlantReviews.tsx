@@ -8,6 +8,7 @@ import { Star } from "lucide-react";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
+import { formatDate } from "@/lib/date";
 
 import "swiper/css";
 
@@ -123,8 +124,11 @@ const PlantReviews = () => {
                   <h3 className="truncate text-sm font-inter font-semibold">
                     {review.userName}
                   </h3>
-                  <time className="text-xs font-inter text-muted-foreground">
-                    {new Date(review.createdAt).toLocaleDateString()}
+                  <time
+                    className="text-xs font-inter text-muted-foreground"
+                    dateTime={new Date(review.createdAt).toISOString()}
+                  >
+                  {formatDate(review.createdAt)}
                   </time>
                 </div>
               </div>

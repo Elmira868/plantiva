@@ -10,6 +10,7 @@ import Link from "next/link";
 
 
 import { ArrowRight, ArrowLeft , CalendarDays } from "lucide-react";
+import { formatDate } from "@/lib/date";
 
 type LatestNewsProps = {
   showAll?: boolean;
@@ -120,7 +121,7 @@ const LatestNews = ({ showAll = false }: LatestNewsProps) => {
               <div className="mb-3 flex items-center gap-2 text-xs text-gray-500">
                 <CalendarDays size={14} />
                 <time dateTime={new Date(item.createdAt).toISOString()}>
-                  {new Date(item.createdAt).toLocaleDateString("en-US", {
+                  {formatDate(item.createdAt, {
                     year: "numeric",
                     month: "short",
                     day: "numeric",
